@@ -1,0 +1,63 @@
+<%_
+const m = locals.meta || {};
+const pageTitle = m.title ? `${m.title} · ${site.name}` : `${site.name} — ${site.tagline}`;
+const desc = m.description || site.description;
+const canonical = site.url + (m.canonical || currentPath);
+const ogImage = m.image ? (m.image.startsWith('http') ? m.image : site.url + m.image) : null;
+_%>
+<!doctype html>
+<html lang="vi" data-analytics="<%= analyticsOn ? '1' : '0' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= desc %>">
+  <% if (m.robots) { %><meta name="robots" content="<%= m.robots %>"><% } %>
+  <link rel="canonical" href="<%= canonical %>">
+  <meta name="csrf-token" content="<%= csrfToken %>">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+
+  <meta property="og:site_name" content="<%= site.name %>">
+  <meta property="og:type" content="<%= m.ogType || 'website' %>">
+  <meta property="og:title" content="<%= m.title || site.name %>">
+  <meta property="og:description" content="<%= desc %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:locale" content="vi_VN">
+  <% if (ogImage) { %><meta property="og:image" content="<%= ogImage %>"><meta name="twitter:card" content="summary_large_image"><% } else { %><meta name="twitter:card" content="summary"><% } %>
+  <link rel="alternate" type="application/rss+xml" title="<%= site.name %>" href="/rss.xml">
+
+  <%# Chặn nháy sáng/tối: chạy đồng bộ, rất nhỏ %>
+  <script src="<%= asset('/js/theme-init.js') %>"></script>
+  <link rel="stylesheet" href="<%= asset('/css/base.css') %>">
+  <link rel="stylesheet" href="<%= asset('/css/forms.css') %>">
+  <link rel="stylesheet" href="<%= asset('/css/search.css') %>">
+  <% (m.css || []).forEach(function (f) { %><link rel="stylesheet" href="<%= asset('/css/' + f) %>">
+  <% }) %>
+  <% if (m.jsonLd) { %><script type="application/ld+json"><%- JSON.stringify(m.jsonLd).replace(/</g, '\\u003c') %></script><% } %>
+</head>
+<body>
+<a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="<%= site.name %> — trang chủ"><span class="brand-prompt" aria-hidden="true">~/</span><span class="brand-name"><%= site.name %></span></a>
+
+    <nav id="site-nav" class="nav" aria-label="Điều hướng chính">
+      <ul>
+        <% nav.forEach(function (n) { const on = n.match(currentPath); %>
+        <li><a href="<%= n.href %>"<% if (on) { %> aria-current="page"<% } %>><%= n.label %></a></li>
+        <% }) %>
+        <% if (isAdmin) { %><li><a href="/admin">Quản trị</a></li><% } %>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="search-open" aria-label="Tìm kiếm (phím / hoặc Ctrl+K)" aria-keyshortcuts="/ Control+K"><%- icon('search') %></button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển chế độ sáng / tối"><span class="i-sun"><%- icon('sun') %></span><span class="i-moon"><%- icon('moon') %></span></button>
+      <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><%- icon('menu') %></button>
+    </div>
+  </div>
+</header>
+<%- include('flash') %>
+<main id="main">

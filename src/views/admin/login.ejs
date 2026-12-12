@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi" data-analytics="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập · Quản trị · <%= site.name %></title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="<%= asset('/js/theme-init.js') %>"></script>
+  <link rel="stylesheet" href="<%= asset('/css/base.css') %>">
+  <link rel="stylesheet" href="<%= asset('/css/forms.css') %>">
+  <link rel="stylesheet" href="<%= asset('/css/admin.css') %>">
+</head>
+<body class="admin login-page">
+<main class="login-card">
+  <h1><span class="accent">#</span> Đăng nhập quản trị</h1>
+  <%- include('../partials/flash') %>
+  <form class="form" method="post" action="/admin/login">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="next" value="<%= next %>">
+    <div class="field"><label for="u">Tên đăng nhập</label><input id="u" name="username" autocomplete="username" required autofocus maxlength="50"></div>
+    <div class="field"><label for="p">Mật khẩu</label><input id="p" type="password" name="password" autocomplete="current-password" required maxlength="200"></div>
+    <button class="btn btn-primary" type="submit">Đăng nhập</button>
+  </form>
+  <p class="muted small"><a href="/">← Về trang chủ</a></p>
+</main>
+<script src="<%= asset('/js/forms.js') %>" defer></script>
+</body>
+</html>

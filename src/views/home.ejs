@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> <%= site.tagline %></p>
+    <h1>Xin chào, mình là <span class="accent"><%= site.author %></span>.</h1>
+    <p class="hero-lead"><%= site.description %></p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="/blog">Đọc blog <%- icon('arrow', 16) %></a>
+      <a class="btn" href="/about">Về mình</a>
+      <a class="btn btn-ghost" href="/contact">Liên hệ</a>
+    </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="latest-title">
+  <div class="section-head">
+    <h2 id="latest-title">Bài viết mới nhất</h2>
+    <a href="/blog">Xem tất cả →</a>
+  </div>
+  <% if (posts.length) { %>
+  <div class="grid">
+    <% posts.forEach(function (post) { %><%- include('partials/post-card', { post }) %><% }) %>
+  </div>
+  <% } else { %>
+  <p class="empty">Chưa có bài viết nào được đăng.</p>
+  <% } %>
+</section>
+
+<% if (tags.length) { %>
+<section class="container section" aria-labelledby="topics-title">
+  <div class="section-head"><h2 id="topics-title">Chủ đề</h2></div>
+  <ul class="tags tags-lg">
+    <% tags.forEach(function (t) { %><li><a class="tag" href="/tag/<%= t.slug %>">#<%= t.name %> <span class="tag-n"><%= t.n %></span></a></li><% }) %>
+  </ul>
+</section>
+<% } %>
+<%- include('partials/foot') %>

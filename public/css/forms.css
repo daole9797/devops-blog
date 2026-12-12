@@ -1,0 +1,15 @@
+/* forms.css — form dùng chung: bình luận, liên hệ, newsletter, admin */
+.form { display: grid; gap: 14px; }
+.form h3 { margin: 0; }
+.form-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: .9rem; }
+input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], select, textarea, input:not([type]) {
+  width: 100%; padding: 10px 12px; font: inherit; color: var(--text); background: var(--bg-elev);
+  border: 1px solid var(--border); border-radius: 10px;
+}
+textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+input:focus, select:focus, textarea:focus { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); border-color: var(--accent); }
+::placeholder { color: var(--muted); opacity: .8; }
+.inline-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.inline-form input { flex: 1 1 220px; width: auto; min-width: 0; }

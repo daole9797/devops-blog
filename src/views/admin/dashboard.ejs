@@ -1,0 +1,38 @@
+<%- include('../partials/admin-head') %>
+<h1>Tổng quan</h1>
+
+<div class="stat-grid">
+  <div class="stat"><span class="stat-n"><%= stats.views.today %></span><span class="stat-l">Lượt xem hôm nay</span></div>
+  <div class="stat"><span class="stat-n"><%= stats.views.week %></span><span class="stat-l">Lượt xem 7 ngày</span></div>
+  <div class="stat"><span class="stat-n"><%= stats.published %></span><span class="stat-l">Bài đã đăng</span></div>
+  <div class="stat"><span class="stat-n"><%= stats.drafts %></span><span class="stat-l">Bản nháp</span></div>
+  <a class="stat" href="/admin/comments?status=pending"><span class="stat-n"><%= stats.pending %></span><span class="stat-l">Bình luận chờ duyệt</span></a>
+  <a class="stat" href="/admin/messages"><span class="stat-n"><%= stats.unread %></span><span class="stat-l">Tin nhắn chưa đọc</span></a>
+  <a class="stat" href="/admin/subscribers"><span class="stat-n"><%= stats.subs %></span><span class="stat-l">Người theo dõi</span></a>
+</div>
+
+<p><a class="btn btn-primary" href="/admin/posts/new">+ Viết bài mới</a></p>
+
+<div class="two-col">
+  <section>
+    <h2>Bình luận chờ duyệt</h2>
+    <% if (recentComments.length) { %>
+    <ul class="plain-list">
+      <% recentComments.forEach(function (c) { %>
+      <li><strong><%= c.author_name %></strong> trên <a href="/blog/<%= c.post_slug %>"><%= c.post_title %></a><br><span class="muted"><%= c.body.slice(0, 120) %></span></li>
+      <% }) %>
+    </ul>
+    <a href="/admin/comments?status=pending">Quản lý bình luận →</a>
+    <% } else { %><p class="muted">Không có bình luận nào đang chờ.</p><% } %>
+  </section>
+  <section>
+    <h2>Trang xem nhiều (7 ngày)</h2>
+    <% if (topPosts.length) { %>
+    <ol class="plain-list">
+      <% topPosts.forEach(function (p) { %><li><a href="<%= p.path %>"><%= p.title || p.path %></a> <span class="muted">— <%= p.views %> lượt</span></li><% }) %>
+    </ol>
+    <a href="/admin/analytics">Xem thống kê →</a>
+    <% } else { %><p class="muted">Chưa có dữ liệu truy cập.</p><% } %>
+  </section>
+</div>
+<%- include('../partials/admin-foot') %>

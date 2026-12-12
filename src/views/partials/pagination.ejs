@@ -1,0 +1,8 @@
+<% if (pages > 1) {
+  const href = (n) => n === 1 ? basePath : `${basePath}?page=${n}`; %>
+<nav class="pagination" aria-label="Phân trang">
+  <% if (page > 1) { %><a class="btn" rel="prev" href="<%= href(page - 1) %>">← Trang trước</a><% } else { %><span class="btn is-disabled" aria-disabled="true">← Trang trước</span><% } %>
+  <span class="pagination-info">Trang <%= page %> / <%= pages %></span>
+  <% if (page < pages) { %><a class="btn" rel="next" href="<%= href(page + 1) %>">Trang sau →</a><% } else { %><span class="btn is-disabled" aria-disabled="true">Trang sau →</span><% } %>
+</nav>
+<% } %>

@@ -1,0 +1,8 @@
+/* comments.css */
+.comments { margin-top: 32px; }
+.comment-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
+.comment { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); }
+.comment-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: .9rem; margin-bottom: 6px; }
+.comment-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment:target { outline: 2px solid var(--accent); }
+#comment-form { padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-soft); }

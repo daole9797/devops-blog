@@ -1,0 +1,17 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-title"><h1>Tin nhắn</h1></div>
+<% if (items.length) { %>
+<ul class="admin-cards">
+  <% items.forEach(function (m) { %>
+  <li class="panel<%= m.is_read ? '' : ' is-unread' %>">
+    <div class="row-between">
+      <a href="/admin/messages/<%= m.id %>"><strong><%= m.subject || '(không có chủ đề)' %></strong></a>
+      <% if (!m.is_read) { %><span class="badge badge-draft">Mới</span><% } %>
+    </div>
+    <p class="muted small"><%= m.name %> &lt;<%= m.email %>&gt; · <%= fmtDateTime(m.created_at) %></p>
+    <p class="muted"><%= m.preview %></p>
+  </li>
+  <% }) %>
+</ul>
+<% } else { %><p class="empty">Hộp thư trống.</p><% } %>
+<%- include('../partials/admin-foot') %>

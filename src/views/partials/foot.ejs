@@ -1,0 +1,41 @@
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <section class="newsletter" aria-labelledby="nl-title">
+      <div>
+        <h2 id="nl-title">Nhận bài viết mới</h2>
+        <p>Đăng ký bằng email để không bỏ lỡ bài mới. Không spam, huỷ bất cứ lúc nào.</p>
+      </div>
+      <form class="inline-form" method="post" action="/newsletter/subscribe">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="next" value="<%= currentPath %>">
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="sr-only" for="nl-email">Email của bạn</label>
+        <input id="nl-email" type="email" name="email" placeholder="email@cua-ban.com" autocomplete="email" required maxlength="254">
+        <button type="submit" class="btn btn-primary">Đăng ký</button>
+      </form>
+    </section>
+
+    <div class="footer-bottom">
+      <p>© <%= year %> <%= site.author %>. Xây dựng với Node.js &amp; PostgreSQL.</p>
+      <ul class="footer-links">
+        <% if (site.github) { %><li><a href="<%= site.github %>" target="_blank" rel="noopener noreferrer">GitHub</a></li><% } %>
+        <% if (site.linkedin) { %><li><a href="<%= site.linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><% } %>
+        <li><a href="/rss.xml"><%- icon('rss', 14) %> RSS</a></li>
+        <li><a href="/contact">Liên hệ</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<%- include('search-dialog') %>
+
+<%_
+const baseJs = ['theme.js', 'nav.js', 'search.js', 'analytics.js', 'forms.js'];
+const extra = (locals.meta && locals.meta.js) || [];
+_%>
+<% baseJs.concat(extra).forEach(function (f) { %><script src="<%= asset('/js/' + f) %>" defer></script>
+<% }) %>
+</body>
+</html>

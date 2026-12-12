@@ -1,0 +1,17 @@
+<article class="card">
+  <% if (post.cover_image) { %>
+  <a class="card-cover" href="/blog/<%= post.slug %>" tabindex="-1" aria-hidden="true"><%- responsiveImg(post.cover_image, { sizes: '(max-width: 700px) 100vw, 340px' }) %></a>
+  <% } %>
+  <div class="card-body">
+    <p class="meta">
+      <time datetime="<%= isoDate(post.published_at) %>"><%= fmtDate(post.published_at) %></time>
+      <span aria-hidden="true">·</span>
+      <span class="meta-read"><%- icon('clock', 14) %> <%= post.reading_minutes %> phút đọc</span>
+    </p>
+    <h3 class="card-title"><a href="/blog/<%= post.slug %>"><%= post.title %></a></h3>
+    <p class="card-excerpt"><%= post.excerpt %></p>
+    <% if (post.tags && post.tags.length) { %>
+    <ul class="tags"><% post.tags.forEach(function (t) { %><li><a class="tag" href="/tag/<%= t.slug %>">#<%= t.name %></a></li><% }) %></ul>
+    <% } %>
+  </div>
+</article>

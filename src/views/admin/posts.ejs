@@ -1,0 +1,38 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-title">
+  <h1><%= meta.title %></h1>
+  <a class="btn btn-primary" href="<%= base %>/new">+ <%= type === 'page' ? 'Trang mới' : 'Bài mới' %></a>
+</div>
+
+<form class="inline-form" method="get" action="<%= base %>" role="search">
+  <label class="sr-only" for="q">Tìm theo tiêu đề</label>
+  <input id="q" name="q" value="<%= q %>" placeholder="Tìm theo tiêu đề…" maxlength="80">
+  <button class="btn" type="submit">Tìm</button>
+</form>
+
+<% if (items.length) { %>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Tiêu đề</th><th>Trạng thái</th><th>Cập nhật</th><% if (type === 'post') { %><th>Bình luận</th><% } %><th></th></tr></thead>
+  <tbody>
+    <% items.forEach(function (p) { %>
+    <tr>
+      <td data-label="Tiêu đề"><a href="<%= base %>/<%= p.id %>/edit"><strong><%= p.title %></strong></a><br><span class="muted small">/<%= type === 'page' ? (p.slug === 'about' ? 'about' : 'p/' + p.slug) : 'blog/' + p.slug %></span></td>
+      <td data-label="Trạng thái"><span class="badge badge-<%= p.status %>"><%= p.status === 'published' ? 'Đã đăng' : 'Nháp' %></span></td>
+      <td data-label="Cập nhật"><%= fmtDateTime(p.updated_at) %></td>
+      <% if (type === 'post') { %><td data-label="Bình luận"><%= p.comment_count %></td><% } %>
+      <td class="actions">
+        <% if (p.status === 'published') { %><a class="btn btn-sm" href="<%= type === 'page' ? (p.slug === 'about' ? '/about' : '/p/' + p.slug) : '/blog/' + p.slug %>" target="_blank" rel="noopener">Xem</a><% } %>
+        <a class="btn btn-sm" href="<%= base %>/<%= p.id %>/edit">Sửa</a>
+        <form method="post" action="<%= base %>/<%= p.id %>/delete" data-confirm="Xoá &quot;<%= p.title %>&quot;? Không thể hoàn tác.">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-sm btn-danger" type="submit">Xoá</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+</div>
+<% } else { %><p class="empty">Chưa có <%= label.toLowerCase() %> nào.</p><% } %>
+<%- include('../partials/admin-foot') %>

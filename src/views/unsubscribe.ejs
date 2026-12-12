@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<div class="container section narrow">
+  <header class="page-head"><h1>Huỷ đăng ký</h1></header>
+  <% if (sub && sub.status === 'active') { %>
+  <p>Bạn muốn ngừng nhận bài viết mới tại địa chỉ <strong><%= sub.email %></strong>?</p>
+  <form method="post" action="/newsletter/unsubscribe">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="token" value="<%= token %>">
+    <button class="btn btn-primary" type="submit">Xác nhận huỷ đăng ký</button>
+    <a class="btn btn-ghost" href="/">Giữ lại</a>
+  </form>
+  <% } else if (sub) { %>
+  <p>Email này đã được huỷ đăng ký trước đó.</p>
+  <% } else { %>
+  <p>Liên kết huỷ đăng ký không hợp lệ.</p>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

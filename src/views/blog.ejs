@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<div class="container section">
+  <header class="page-head">
+    <h1><%= heading %></h1>
+    <p class="muted"><%= total %> bài viết</p>
+  </header>
+
+  <% if (tags.length) { %>
+  <ul class="tags tag-filter" aria-label="Lọc theo chủ đề">
+    <li><a class="tag<%= !activeTag ? ' is-active' : '' %>" href="/blog"<%- !activeTag ? ' aria-current="true"' : '' %>>Tất cả</a></li>
+    <% tags.forEach(function (t) { %>
+    <li><a class="tag<%= activeTag === t.slug ? ' is-active' : '' %>" href="/tag/<%= t.slug %>"<%- activeTag === t.slug ? ' aria-current="true"' : '' %>>#<%= t.name %> <span class="tag-n"><%= t.n %></span></a></li>
+    <% }) %>
+  </ul>
+  <% } %>
+
+  <% if (posts.length) { %>
+  <div class="grid">
+    <% posts.forEach(function (post) { %><%- include('partials/post-card', { post }) %><% }) %>
+  </div>
+  <%- include('partials/pagination') %>
+  <% } else { %>
+  <p class="empty">Chưa có bài viết nào.</p>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

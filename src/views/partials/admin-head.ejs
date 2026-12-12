@@ -1,0 +1,48 @@
+<%_
+const m = locals.meta || {};
+const tabs = [
+  ['dashboard', '/admin', 'Tổng quan'],
+  ['posts', '/admin/posts', 'Bài viết'],
+  ['pages', '/admin/pages', 'Trang'],
+  ['media', '/admin/media', 'Ảnh'],
+  ['comments', '/admin/comments', 'Bình luận'],
+  ['subscribers', '/admin/subscribers', 'Theo dõi'],
+  ['messages', '/admin/messages', 'Tin nhắn'],
+  ['analytics', '/admin/analytics', 'Thống kê'],
+];
+const sec = locals.section || '';
+_%>
+<!doctype html>
+<html lang="vi" data-analytics="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= m.title ? m.title + ' · Quản trị' : 'Quản trị' %> · <%= site.name %></title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="csrf-token" content="<%= csrfToken %>">
+  <meta name="color-scheme" content="light dark">
+  <script src="<%= asset('/js/theme-init.js') %>"></script>
+  <link rel="stylesheet" href="<%= asset('/css/base.css') %>">
+  <link rel="stylesheet" href="<%= asset('/css/forms.css') %>">
+  <link rel="stylesheet" href="<%= asset('/css/post.css') %>">
+  <link rel="stylesheet" href="<%= asset('/css/admin.css') %>">
+</head>
+<body class="admin">
+<header class="admin-bar">
+  <div class="container admin-bar-inner">
+    <a class="brand" href="/admin"><span class="brand-prompt" aria-hidden="true">#</span><span class="brand-name">Quản trị</span></a>
+    <nav class="admin-tabs" aria-label="Quản trị">
+      <% tabs.forEach(function (t) { %><a href="<%= t[1] %>"<% if (sec === t[0]) { %> aria-current="page"<% } %>><%= t[2] %></a><% }) %>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm" href="/" target="_blank" rel="noopener">Xem blog</a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển chế độ sáng / tối"><span class="i-sun"><%- icon('sun') %></span><span class="i-moon"><%- icon('moon') %></span></button>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="btn btn-sm">Đăng xuất</button>
+      </form>
+    </div>
+  </div>
+</header>
+<%- include('flash') %>
+<main id="main" class="container admin-main">

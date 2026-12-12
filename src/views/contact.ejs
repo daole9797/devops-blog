@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<div class="container section narrow">
+  <header class="page-head">
+    <h1>Liên hệ</h1>
+    <p class="muted">Có câu hỏi, cơ hội hợp tác hay góp ý? Gửi tin nhắn trực tiếp cho mình — mình đọc tất cả.</p>
+  </header>
+
+  <form class="form" method="post" action="/contact">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="_ts" value="<%= formTs %>">
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="form-row">
+      <div class="field"><label for="ct-name">Tên *</label><input id="ct-name" name="name" required maxlength="80" autocomplete="name"></div>
+      <div class="field"><label for="ct-email">Email *</label><input id="ct-email" type="email" name="email" required maxlength="254" autocomplete="email"></div>
+    </div>
+    <div class="field"><label for="ct-subject">Chủ đề</label><input id="ct-subject" name="subject" maxlength="150"></div>
+    <div class="field"><label for="ct-message">Nội dung *</label><textarea id="ct-message" name="message" rows="7" required minlength="5" maxlength="3000"></textarea></div>
+    <button type="submit" class="btn btn-primary">Gửi tin nhắn</button>
+  </form>
+
+  <% if (site.email || site.github || site.linkedin) { %>
+  <ul class="contact-links">
+    <% if (site.email) { %><li>Email: <a href="mailto:<%= site.email %>"><%= site.email %></a></li><% } %>
+    <% if (site.github) { %><li>GitHub: <a href="<%= site.github %>" target="_blank" rel="noopener noreferrer"><%= site.github.replace(/^https?:\/\//, '') %></a></li><% } %>
+    <% if (site.linkedin) { %><li>LinkedIn: <a href="<%= site.linkedin %>" target="_blank" rel="noopener noreferrer"><%= site.linkedin.replace(/^https?:\/\//, '') %></a></li><% } %>
+  </ul>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

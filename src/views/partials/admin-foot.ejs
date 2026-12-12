@@ -1,0 +1,8 @@
+</main>
+<script src="<%= asset('/js/theme.js') %>" defer></script>
+<script src="<%= asset('/js/forms.js') %>" defer></script>
+<script src="<%= asset('/js/admin.js') %>" defer></script>
+<% ((locals.meta && locals.meta.js) || []).forEach(function (f) { %><script src="<%= asset('/js/' + f) %>" defer></script>
+<% }) %>
+</body>
+</html>

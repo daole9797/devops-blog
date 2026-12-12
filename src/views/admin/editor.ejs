@@ -1,0 +1,84 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-title">
+  <h1><%= post.id ? 'Sửa ' + label.toLowerCase() : label + ' mới' %></h1>
+  <% if (post.id && post.status === 'published') { %><a class="btn btn-sm" href="<%= type === 'page' ? (post.slug === 'about' ? '/about' : '/p/' + post.slug) : '/blog/' + post.slug %>" target="_blank" rel="noopener">Xem trên blog ↗</a><% } %>
+</div>
+<% if (error) { %><div class="flash flash-err" role="alert"><%= error %></div><% } %>
+
+<form class="editor-form" id="editor-form" method="post" action="<%= post.id ? base + '/' + post.id : base %>" data-draft-key="draft:<%= type %>:<%= post.id || 'new' %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <div class="editor-grid">
+    <div class="editor-main">
+      <div class="field"><label for="f-title">Tiêu đề *</label><input id="f-title" name="title" value="<%= post.title %>" required maxlength="200" autofocus></div>
+
+      <div class="field">
+        <label for="f-md">Nội dung (Markdown)</label>
+        <div class="toolbar" role="toolbar" aria-label="Định dạng">
+          <button type="button" class="btn btn-sm" data-md="h2" title="Tiêu đề lớn">H2</button>
+          <button type="button" class="btn btn-sm" data-md="h3" title="Tiêu đề nhỏ">H3</button>
+          <button type="button" class="btn btn-sm" data-md="bold" title="Đậm"><strong>B</strong></button>
+          <button type="button" class="btn btn-sm" data-md="italic" title="Nghiêng"><em>I</em></button>
+          <button type="button" class="btn btn-sm" data-md="code" title="Code nội dòng">&lt;/&gt;</button>
+          <button type="button" class="btn btn-sm" data-md="codeblock" title="Khối code">Khối code</button>
+          <button type="button" class="btn btn-sm" data-md="link" title="Liên kết">Link</button>
+          <button type="button" class="btn btn-sm" data-md="list" title="Danh sách">• Danh sách</button>
+          <button type="button" class="btn btn-sm" data-md="quote" title="Trích dẫn">❝</button>
+          <button type="button" class="btn btn-sm" data-md="youtube" title="Chèn video YouTube">▶ YouTube</button>
+          <label class="btn btn-sm file-btn">Ảnh…<input type="file" id="img-input" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden></label>
+          <button type="button" class="btn btn-sm" id="img-library">Thư viện</button>
+          <span class="toolbar-sep"></span>
+          <button type="button" class="btn btn-sm" id="preview-toggle" aria-pressed="false">Xem trước</button>
+        </div>
+        <div class="editor-panes" id="panes">
+          <textarea id="f-md" name="content_md" rows="24" spellcheck="false" aria-describedby="md-help"><%= post.content_md %></textarea>
+          <div class="preview prose" id="preview" hidden aria-live="polite"></div>
+        </div>
+        <p class="muted small" id="md-help">
+          Hỗ trợ Markdown + GFM. Chèn video: dán link YouTube vào một dòng riêng, hoặc <code>::youtube[ID_hoặc_URL]</code>.
+          Kéo thả hoặc dán ảnh trực tiếp vào ô soạn thảo để tải lên.
+          <span id="upload-status" role="status"></span>
+        </p>
+        <p class="muted small" id="draft-note" hidden></p>
+      </div>
+    </div>
+
+    <aside class="editor-side">
+      <div class="panel">
+        <div class="field">
+          <label for="f-status">Trạng thái</label>
+          <select id="f-status" name="status">
+            <option value="draft"<%= post.status !== 'published' ? ' selected' : '' %>>Nháp (chỉ mình bạn thấy)</option>
+            <option value="published"<%= post.status === 'published' ? ' selected' : '' %>>Đã đăng</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Lưu</button>
+        <p class="muted small">Phím tắt: <kbd>Ctrl</kbd>+<kbd>S</kbd></p>
+      </div>
+
+      <div class="panel">
+        <div class="field"><label for="f-slug">Đường dẫn (slug)</label><input id="f-slug" name="slug" value="<%= post.slug %>" maxlength="160" placeholder="tự tạo từ tiêu đề"></div>
+        <% if (type === 'post') { %>
+        <div class="field"><label for="f-tags">Tag (cách nhau bằng dấu phẩy)</label><input id="f-tags" name="tags" value="<%= post.tag_list %>" placeholder="docker, linux, ci/cd" maxlength="300"></div>
+        <% } %>
+        <div class="field"><label for="f-excerpt">Mô tả ngắn (SEO)</label><textarea id="f-excerpt" name="excerpt" rows="3" maxlength="300" placeholder="để trống sẽ lấy từ đoạn đầu bài"><%= post.excerpt %></textarea></div>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label for="f-cover">Ảnh bìa</label>
+          <input id="f-cover" name="cover_image" value="<%= post.cover_image || '' %>" placeholder="/uploads/…" maxlength="255">
+        </div>
+        <div class="cover-preview" id="cover-preview"></div>
+        <button type="button" class="btn btn-sm" id="cover-pick">Chọn từ thư viện</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="cover-clear">Bỏ ảnh bìa</button>
+      </div>
+    </aside>
+  </div>
+</form>
+
+<dialog id="media-dialog" class="media-dialog" aria-label="Thư viện ảnh">
+  <div class="media-dialog-head"><h2>Chọn ảnh</h2><button type="button" class="icon-btn" id="media-dialog-close" aria-label="Đóng"><%- icon('close') %></button></div>
+  <div class="media-picker" id="media-picker"></div>
+</dialog>
+<%- include('../partials/admin-foot') %>

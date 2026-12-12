@@ -1,0 +1,10 @@
+<dialog id="search-dialog" class="search" aria-label="Tìm kiếm bài viết">
+  <form class="search-form" action="/search" method="get" role="search">
+    <span class="search-icon"><%- icon('search') %></span>
+    <input type="search" id="search-input" name="q" placeholder="Tìm theo tiêu đề, tag hoặc nội dung…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" aria-label="Từ khoá tìm kiếm" aria-controls="search-results">
+    <button type="button" class="icon-btn" id="search-close" aria-label="Đóng tìm kiếm"><%- icon('close') %></button>
+  </form>
+  <ul id="search-results" class="search-results" role="listbox" aria-label="Kết quả"></ul>
+  <p id="search-status" class="search-status" aria-live="polite"></p>
+  <p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> chọn · <kbd>Enter</kbd> mở · <kbd>Esc</kbd> đóng</p>
+</dialog>

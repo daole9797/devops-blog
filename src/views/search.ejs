@@ -1,0 +1,23 @@
+<%- include('partials/head') %>
+<div class="container section narrow">
+  <header class="page-head"><h1>Tìm kiếm</h1></header>
+  <form class="inline-form" action="/search" method="get" role="search">
+    <label class="sr-only" for="sp-q">Từ khoá</label>
+    <input id="sp-q" type="search" name="q" value="<%= q %>" placeholder="Tìm theo tiêu đề, tag hoặc nội dung…" maxlength="100" autofocus>
+    <button class="btn btn-primary" type="submit">Tìm</button>
+  </form>
+
+  <% if (q) { %>
+  <p class="muted"><%= results.length %> kết quả cho “<%= q %>”</p>
+  <ul class="result-list">
+    <% results.forEach(function (r) { %>
+    <li>
+      <a href="<%= r.u %>"><strong><%= r.t %></strong></a>
+      <p class="muted"><%= r.e %></p>
+      <% if (r.g.length) { %><p class="small"><% r.g.forEach(function (t) { %><span class="tag">#<%= t %></span> <% }) %></p><% } %>
+    </li>
+    <% }) %>
+  </ul>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

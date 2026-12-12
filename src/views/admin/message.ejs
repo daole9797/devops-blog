@@ -1,0 +1,12 @@
+<%- include('../partials/admin-head') %>
+<p><a href="/admin/messages">← Hộp thư</a></p>
+<article class="panel">
+  <h1><%= msg.subject || '(không có chủ đề)' %></h1>
+  <p class="muted"><%= msg.name %> &lt;<a href="mailto:<%= msg.email %>"><%= msg.email %></a>&gt; · <%= fmtDateTime(msg.created_at) %></p>
+  <p class="pre-wrap"><%= msg.message %></p>
+  <div class="row-actions">
+    <a class="btn btn-primary" href="mailto:<%= msg.email %>?subject=<%= encodeURIComponent('Re: ' + (msg.subject || '')) %>">Trả lời qua email</a>
+    <form method="post" action="/admin/messages/<%= msg.id %>/delete" data-confirm="Xoá tin nhắn này?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger" type="submit">Xoá</button></form>
+  </div>
+</article>
+<%- include('../partials/admin-foot') %>

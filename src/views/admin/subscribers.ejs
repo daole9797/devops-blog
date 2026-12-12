@@ -1,0 +1,23 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-title">
+  <h1>Người theo dõi <span class="muted">(<%= activeCount %> đang hoạt động)</span></h1>
+  <a class="btn" href="/admin/subscribers/export.csv">Xuất CSV</a>
+</div>
+<% if (items.length) { %>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Email</th><th>Trạng thái</th><th>Ngày đăng ký</th><th></th></tr></thead>
+  <tbody>
+    <% items.forEach(function (s) { %>
+    <tr>
+      <td data-label="Email"><%= s.email %></td>
+      <td data-label="Trạng thái"><span class="badge badge-<%= s.status === 'active' ? 'published' : 'draft' %>"><%= s.status === 'active' ? 'Đang theo dõi' : 'Đã huỷ' %></span></td>
+      <td data-label="Ngày đăng ký"><%= fmtDateTime(s.created_at) %></td>
+      <td class="actions"><form method="post" action="/admin/subscribers/<%= s.id %>/delete" data-confirm="Xoá email này khỏi danh sách?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm btn-danger" type="submit">Xoá</button></form></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+</div>
+<% } else { %><p class="empty">Chưa có ai đăng ký.</p><% } %>
+<%- include('../partials/admin-foot') %>

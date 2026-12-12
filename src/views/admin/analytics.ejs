@@ -1,0 +1,87 @@
+<%- include('../partials/admin-head') %>
+<%_
+const s = data.series;
+const W = 720, H = 180, PAD = 4;
+const n = s.length;
+const bw = (W - PAD * 2) / n;
+const maxN = (arr) => Math.max(1, ...arr.map((r) => r.n));
+const list = (rows, key) => rows.map((r) => ({ name: r.name, n: r.n }));
+_%>
+<div class="admin-title">
+  <h1>Thống kê truy cập</h1>
+  <ul class="tags" aria-label="Khoảng thời gian">
+    <% [7, 30, 90].forEach(function (d) { %><li><a class="tag<%= data.days === d ? ' is-active' : '' %>" href="/admin/analytics?days=<%= d %>"><%= d %> ngày</a></li><% }) %>
+  </ul>
+</div>
+
+<div class="stat-grid">
+  <div class="stat"><span class="stat-n"><%= data.totals.views %></span><span class="stat-l">Lượt xem trang</span></div>
+  <div class="stat"><span class="stat-n"><%= data.totals.visitors %></span><span class="stat-l">Khách (cộng dồn theo ngày)</span></div>
+  <div class="stat"><span class="stat-n"><%= data.totals.visitors ? (data.totals.views / data.totals.visitors).toFixed(1) : '0' %></span><span class="stat-l">Trang / khách</span></div>
+  <div class="stat"><span class="stat-n"><%= data.shares.reduce(function (a, r) { return a + r.n; }, 0) %></span><span class="stat-l">Lượt chia sẻ</span></div>
+</div>
+
+<section class="panel">
+  <h2>Lượt xem theo ngày</h2>
+  <svg class="chart" viewBox="0 0 <%= W %> <%= H + 22 %>" role="img" aria-label="Biểu đồ lượt xem theo ngày">
+    <% s.forEach(function (d, i) {
+         const h = Math.round((d.views / maxViews) * H);
+         const x = PAD + i * bw; %>
+    <rect class="bar" x="<%= (x + 1).toFixed(1) %>" y="<%= H - h %>" width="<%= Math.max(1, bw - 2).toFixed(1) %>" height="<%= Math.max(h, d.views ? 2 : 0) %>" rx="2"><title><%= d.day %>: <%= d.views %> lượt xem, <%= d.visitors %> khách</title></rect>
+    <% }) %>
+    <line class="axis" x1="0" x2="<%= W %>" y1="<%= H %>" y2="<%= H %>"/>
+    <text class="axis-label" x="<%= PAD %>" y="<%= H + 16 %>"><%= s[0].day.slice(5) %></text>
+    <text class="axis-label" x="<%= W - PAD %>" y="<%= H + 16 %>" text-anchor="end"><%= s[n - 1].day.slice(5) %></text>
+    <text class="axis-label" x="<%= PAD %>" y="12">cao nhất: <%= maxViews %> lượt/ngày</text>
+  </svg>
+</section>
+
+<%_
+function bars(title, rows, empty) { return { title, rows, empty }; }
+const groups = [
+  bars('Nguồn truy cập', data.referrers, 'Chưa có dữ liệu'),
+  bars('Thiết bị', data.devices, 'Chưa có dữ liệu'),
+  bars('Trình duyệt', data.browsers, 'Chưa có dữ liệu'),
+  bars('Chia sẻ theo kênh', data.shares, 'Chưa có lượt chia sẻ'),
+  bars('Từ khoá tìm kiếm', data.searches, 'Chưa có tìm kiếm'),
+];
+_%>
+<div class="two-col">
+  <section class="panel">
+    <h2>Trang xem nhiều nhất</h2>
+    <% if (data.topPages.length) { const mx = Math.max.apply(null, data.topPages.map(function (r) { return r.views; })); %>
+    <ul class="bar-list">
+      <% data.topPages.forEach(function (r) { %>
+      <li><div class="bar-row"><a href="<%= r.path %>" target="_blank" rel="noopener"><%= r.title || r.path %></a><span><%= r.views %></span></div><meter min="0" max="<%= mx %>" value="<%= r.views %>"><%= r.views %></meter></li>
+      <% }) %>
+    </ul>
+    <% } else { %><p class="muted">Chưa có dữ liệu</p><% } %>
+  </section>
+
+  <% groups.forEach(function (g) { %>
+  <section class="panel">
+    <h2><%= g.title %></h2>
+    <% if (g.rows.length) { const mx = maxN(g.rows); %>
+    <ul class="bar-list">
+      <% g.rows.forEach(function (r) { %>
+      <li><div class="bar-row"><span><%= r.name %></span><span><%= r.n %></span></div><meter min="0" max="<%= mx %>" value="<%= r.n %>"><%= r.n %></meter></li>
+      <% }) %>
+    </ul>
+    <% } else { %><p class="muted"><%= g.empty %></p><% } %>
+  </section>
+  <% }) %>
+
+  <section class="panel">
+    <h2>Độ sâu cuộn bài viết</h2>
+    <% if (scrollTotal) { %>
+    <ul class="bar-list">
+      <% data.scroll.forEach(function (r) { %>
+      <li><div class="bar-row"><span>Đã đọc tới <%= r.value %>%</span><span><%= r.n %></span></div><meter min="0" max="<%= Math.max.apply(null, data.scroll.map(function (x) { return x.n; })) %>" value="<%= r.n %>"><%= r.n %></meter></li>
+      <% }) %>
+    </ul>
+    <p class="muted small">Số lần người đọc cuộn tới mốc 25/50/75/100% của bài.</p>
+    <% } else { %><p class="muted">Chưa có dữ liệu</p><% } %>
+  </section>
+</div>
+<p class="muted small">Thống kê tự lưu trong PostgreSQL của bạn: không cookie, không lưu IP thô, bỏ qua bot, bỏ qua admin và trình duyệt bật Do-Not-Track. Múi giờ: <%= site.name && '' %>theo biến <code>TZ_NAME</code>.</p>
+<%- include('../partials/admin-foot') %>

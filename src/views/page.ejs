@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<article class="container article-wrap article-narrow">
+  <header class="article-head"><h1><%= page.title %></h1></header>
+  <div class="prose"><%- page.content_html %></div>
+  <% if (page.slug === 'about') { %>
+  <p class="about-cta"><a class="btn btn-primary" href="/contact">Nhắn tin cho mình</a></p>
+  <% } %>
+</article>
+<%- include('partials/foot') %>

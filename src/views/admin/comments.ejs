@@ -1,0 +1,29 @@
+<%- include('../partials/admin-head') %>
+<div class="admin-title"><h1>Bình luận</h1></div>
+<ul class="tags tag-filter" aria-label="Lọc">
+  <li><a class="tag<%= status === 'all' ? ' is-active' : '' %>" href="/admin/comments">Tất cả</a></li>
+  <li><a class="tag<%= status === 'pending' ? ' is-active' : '' %>" href="/admin/comments?status=pending">Chờ duyệt</a></li>
+  <li><a class="tag<%= status === 'approved' ? ' is-active' : '' %>" href="/admin/comments?status=approved">Đã duyệt</a></li>
+</ul>
+
+<% if (items.length) { %>
+<ul class="admin-cards">
+  <% items.forEach(function (c) { %>
+  <li class="panel">
+    <div class="row-between">
+      <div><strong><%= c.author_name %></strong> <span class="muted small"><%= c.author_email || '' %></span></div>
+      <span class="badge badge-<%= c.status === 'approved' ? 'published' : 'draft' %>"><%= c.status === 'approved' ? 'Đã duyệt' : 'Chờ duyệt' %></span>
+    </div>
+    <p class="muted small">trên <a href="/blog/<%= c.post_slug %>#c<%= c.id %>" target="_blank" rel="noopener"><%= c.post_title %></a> · <%= fmtDateTime(c.created_at) %></p>
+    <p class="pre-wrap"><%= c.body %></p>
+    <div class="row-actions">
+      <% if (c.status !== 'approved') { %>
+      <form method="post" action="/admin/comments/<%= c.id %>/approve"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="back" value="<%= status %>"><button class="btn btn-sm btn-primary" type="submit">Duyệt</button></form>
+      <% } %>
+      <form method="post" action="/admin/comments/<%= c.id %>/delete" data-confirm="Xoá bình luận này?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="back" value="<%= status %>"><button class="btn btn-sm btn-danger" type="submit">Xoá</button></form>
+    </div>
+  </li>
+  <% }) %>
+</ul>
+<% } else { %><p class="empty">Không có bình luận nào.</p><% } %>
+<%- include('../partials/admin-foot') %>

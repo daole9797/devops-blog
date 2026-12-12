@@ -1,0 +1,91 @@
+<%- include('partials/head') %>
+<div class="progress" id="read-progress" role="progressbar" aria-label="Tiến độ đọc" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar"></div></div>
+
+<article class="container article-wrap" data-post-slug="<%= post.slug %>">
+  <header class="article-head">
+    <% if (post.tags.length) { %>
+    <ul class="tags"><% post.tags.forEach(function (t) { %><li><a class="tag" href="/tag/<%= t.slug %>">#<%= t.name %></a></li><% }) %></ul>
+    <% } %>
+    <h1><%= post.title %></h1>
+    <p class="meta">
+      <span><%= site.author %></span><span aria-hidden="true">·</span>
+      <time datetime="<%= isoDate(post.published_at) %>"><%= fmtDate(post.published_at) %></time><span aria-hidden="true">·</span>
+      <span class="meta-read" id="reading-time"><%- icon('clock', 14) %> <%= post.reading_minutes %> phút đọc</span>
+      <span class="meta-left" id="time-left" hidden></span>
+    </p>
+  </header>
+
+  <% if (post.cover_image) { %>
+  <figure class="article-cover"><%- responsiveImg(post.cover_image, { sizes: '(max-width: 1000px) 100vw, 960px', eager: true }) %></figure>
+  <% } %>
+
+  <div class="article-layout">
+    <% if (post.toc.length >= 3) { %>
+    <aside class="toc" aria-label="Mục lục">
+      <details class="toc-box" open>
+        <summary>Mục lục</summary>
+        <ol>
+          <% post.toc.forEach(function (h) { %><li class="toc-l<%= h.level %>"><a href="#<%= h.id %>"><%= h.text %></a></li><% }) %>
+        </ol>
+      </details>
+    </aside>
+    <% } %>
+
+    <div class="article-main">
+      <div class="prose" id="article-body"><%- post.content_html %></div>
+
+      <section class="share" aria-labelledby="share-title">
+        <h2 id="share-title" class="share-title">Chia sẻ bài viết</h2>
+        <div class="share-btns" data-share data-url="<%= shareUrl %>" data-title="<%= post.title %>">
+          <a class="btn share-btn" data-net="facebook" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=<%= encodeURIComponent(shareUrl) %>">Facebook</a>
+          <a class="btn share-btn" data-net="x" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?url=<%= encodeURIComponent(shareUrl) %>&amp;text=<%= encodeURIComponent(post.title) %>">X</a>
+          <a class="btn share-btn" data-net="linkedin" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=<%= encodeURIComponent(shareUrl) %>">LinkedIn</a>
+          <button type="button" class="btn share-btn" data-net="native" hidden><%- icon('share', 16) %> Chia sẻ…</button>
+          <button type="button" class="btn share-btn" data-net="copy"><%- icon('link', 16) %> <span class="copy-label">Sao chép link</span></button>
+        </div>
+      </section>
+
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <h2 id="comments-title">Bình luận <span class="muted">(<%= comments.length %>)</span></h2>
+        <% if (comments.length) { %>
+        <ol class="comment-list">
+          <% comments.forEach(function (c) { %>
+          <li class="comment" id="c<%= c.id %>">
+            <div class="comment-head"><strong><%= c.author_name %></strong> <time class="muted" datetime="<%= isoDate(c.created_at) %>"><%= fmtDateTime(c.created_at) %></time></div>
+            <div class="comment-body"><%= c.body %></div>
+          </li>
+          <% }) %>
+        </ol>
+        <% } else { %>
+        <p class="muted">Chưa có bình luận. Hãy là người đầu tiên!</p>
+        <% } %>
+
+        <form class="form" id="comment-form" method="post" action="/comments">
+          <h3>Để lại bình luận</h3>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="post_id" value="<%= post.id %>">
+          <input type="hidden" name="next" value="/blog/<%= post.slug %>">
+          <input type="hidden" name="_ts" value="<%= Date.now() %>">
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="form-row">
+            <div class="field"><label for="c-name">Tên *</label><input id="c-name" name="name" required maxlength="60" autocomplete="name"></div>
+            <div class="field"><label for="c-email">Email <span class="muted">(không hiển thị)</span></label><input id="c-email" type="email" name="email" maxlength="254" autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="c-body">Nội dung *</label><textarea id="c-body" name="body" rows="5" required minlength="2" maxlength="2000"></textarea></div>
+          <button type="submit" class="btn btn-primary">Gửi bình luận</button>
+          <p class="muted small">Bình luận sẽ hiển thị sau khi được duyệt.</p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <% if (related.length) { %>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Bài viết liên quan</h2>
+    <div class="grid">
+      <% related.forEach(function (p) { %><%- include('partials/post-card', { post: p }) %><% }) %>
+    </div>
+  </section>
+  <% } %>
+</article>
+<%- include('partials/foot') %>

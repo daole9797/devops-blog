@@ -1,0 +1,18 @@
+/* search.css — hộp thoại tìm kiếm tức thì */
+.search { width: min(640px, calc(100% - 24px)); max-height: min(80vh, 640px); margin: 10vh auto auto; padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elev); color: var(--text); box-shadow: 0 20px 60px rgb(0 0 0 / 35%); overflow: hidden; }
+.search[open] { display: flex; flex-direction: column; }
+.search::backdrop { background: rgb(0 0 0 / 50%); backdrop-filter: blur(2px); }
+.search-form { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--border); }
+.search-icon { color: var(--muted); display: inline-flex; }
+.search-form input { border: 0 !important; outline: 0 !important; background: transparent; padding: 12px 4px; font-size: 1.05rem; box-shadow: none; }
+.search-results { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; }
+.search-results li { margin: 0; }
+.search-results a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--text); text-decoration: none; }
+.search-results a:hover, .search-results a[aria-selected="true"] { background: var(--accent-soft); }
+.search-results .sr-title { font-weight: 600; }
+.search-results .sr-meta { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.search-results mark { background: color-mix(in srgb, var(--accent) 30%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.search-status { padding: 8px 16px; margin: 0; font-size: .85rem; color: var(--muted); }
+.search-status:empty { display: none; }
+.search-hint { margin: 0; padding: 8px 16px; font-size: .78rem; color: var(--muted); border-top: 1px solid var(--border); background: var(--bg-soft); }
+@media (max-width: 600px) { .search-hint { display: none; } .search { margin-top: 4vh; } }

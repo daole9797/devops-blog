@@ -1,0 +1,33 @@
+[Unit]
+Description=DevOps Blog (Node.js)
+Documentation=file:///opt/devops-blog/PROJECT_CONTEXT.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=blog
+Group=blog
+WorkingDirectory=/opt/devops-blog
+# Cấu hình đọc từ /opt/devops-blog/.env (do app tự nạp)
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+# Dừng êm: app bắt SIGTERM, đóng kết nối rồi thoát
+TimeoutStopSec=15
+SyslogIdentifier=devops-blog
+
+# --- Cô lập / giảm quyền ---
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+# App chỉ được ghi vào thư mục ảnh upload
+ReadWritePaths=/opt/devops-blog/uploads
+
+[Install]
+WantedBy=multi-user.target
